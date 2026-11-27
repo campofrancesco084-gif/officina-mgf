@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Anteprima: non deve finire sui motori di ricerca -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Anteprima sito</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="avviso" id="avviso" role="note">
+    <strong>Anteprima dimostrativa</strong>, non è il sito ufficiale.
+  </div>
+
+  <header class="testata">
+    <div class="contenitore testata__interno">
+      <p class="etichetta" data-campo="categoria"></p>
+      <h1 class="testata__nome" data-campo="nome"></h1>
+      <p class="testata__indirizzo" data-campo="indirizzo-completo"></p>
+      <p class="stato" id="stato-apertura" hidden></p>
+      <div class="azioni">
+        <a class="bottone bottone--primario" id="btn-chiama" href="#">
+          <span class="icona" data-icona="telefono"></span>
+          <span>Chiama <span class="bottone__dettaglio" data-campo="telefono"></span></span>
+        </a>
+        <a class="bottone bottone--secondario" id="btn-whatsapp" href="#">
+          <span class="icona" data-icona="chat"></span>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+      <p class="nota-segnaposto" id="nota-whatsapp" hidden>[DA SOSTITUIRE: il numero WhatsApp va confermato dal titolare]</p>
+    </div>
+    <div class="testata__fascia" aria-hidden="true"></div>
+  </header>
+
+  <nav class="menu" aria-label="Sezioni">
+    <div class="contenitore menu__interno">
+      <a href="#servizi">Servizi</a>
+      <a href="#orari">Orari</a>
+      <a href="#dove">Dove siamo</a>
+      <a href="#contatti">Contatti</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="sezione" id="servizi" aria-labelledby="t-servizi">
+      <div class="contenitore">
+        <p class="etichetta">01</p>
+        <h2 id="t-servizi">Servizi</h2>
+        <ul class="servizi" id="lista-servizi"></ul>
+      </div>
+    </section>
+
+    <section class="sezione sezione--chiara" id="orari" aria-labelledby="t-orari">
+      <div class="contenitore">
+        <p class="etichetta">02</p>
+        <h2 id="t-orari">Orari</h2>
+        <table class="orari">
+          <caption class="visivamente-nascosto">Orari di apertura settimanali</caption>
+          <thead>
+            <tr><th scope="col">Giorno</th><th scope="col">Mattina</th><th scope="col">Pomeriggio</th></tr>
+          </thead>
+          <tbody id="tabella-orari"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sezione" id="dove" aria-labelledby="t-dove">
+      <div class="contenitore dove">
+        <div>
+          <p class="etichetta">03</p>
+          <h2 id="t-dove">Dove siamo</h2>
+          <address class="dove__indirizzo">
+            <span data-campo="via"></span><br>
+            <span data-campo="cap-citta"></span>
+          </address>
+          <a class="bottone bottone--scuro" id="btn-mappa" href="#" target="_blank" rel="noopener">
+            <span class="icona" data-icona="pin"></span>
+            <span>Apri in Google Maps</span>
+          </a>
+        </div>
+        <div class="dove__blocco" aria-hidden="true">
+          <span class="icona icona--grande" data-icona="pin"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sezione sezione--chiara" id="contatti" aria-labelledby="t-contatti">
+      <div class="contenitore">
+        <p class="etichetta">04</p>
+        <h2 id="t-contatti">Contatti</h2>
+        <ul class="contatti">
+          <li>
+            <span class="icona" data-icona="telefono"></span>
+            <div><span class="contatti__tipo">Telefono</span><a id="link-telefono" href="#" data-campo="telefono"></a></div>
+          </li>
+          <li>
+            <span class="icona" data-icona="mail"></span>
+            <div><span class="contatti__tipo">Email</span><a id="link-email" href="#" data-campo="email"></a></div>
+          </li>
+          <li>
+            <span class="icona" data-icona="chat"></span>
+            <div><span class="contatti__tipo">WhatsApp</span><span id="testo-whatsapp"></span></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="piede">
+    <div class="contenitore">
+      <p class="piede__nome" data-campo="nome"></p>
+      <p data-campo="indirizzo-completo"></p>
+      <p>P. IVA <span data-campo="partitaIva"></span></p>
+      <p class="piede__nota" id="piede-anteprima">Anteprima dimostrativa preparata per il titolare. Non è il sito ufficiale.</p>
+      <p class="piede__copy">&copy; <span id="anno"></span> <span data-campo="nome"></span></p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

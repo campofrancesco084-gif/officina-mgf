@@ -1,0 +1,261 @@
+/* ============================================================
+   Colori e misure — per cambiare tema basta modificare qui
+   ============================================================ */
+:root {
+  --grafite: #1c1f23;
+  --grafite-2: #2a2e34;
+  --acciaio: #4a525c;
+  --carta: #f4f2ee;
+  --bianco: #ffffff;
+  --testo: #1c1f23;
+  --testo-tenue: #4a525c;
+  --accento: #f2a900;       /* giallo officina */
+  --accento-scuro: #8a5d00; /* per testi gialli su chiaro */
+  --verde: #1e7a3c;
+  --rosso: #b3261e;
+  --raggio: 6px;
+  --max: 1080px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--testo);
+  background: var(--bianco);
+}
+h1, h2, h3 { line-height: 1.15; margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accento); outline-offset: 3px; }
+
+.contenitore { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+.visivamente-nascosto {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Segnaposto ben visibili */
+.segnaposto {
+  background: #fff3c4;
+  color: #5c3d00;
+  padding: 0 .3em;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+/* ---------- Fascia anteprima ---------- */
+.avviso {
+  position: sticky; top: 0; z-index: 20;
+  background: repeating-linear-gradient(-45deg, var(--accento) 0 14px, #ffbf1f 14px 28px);
+  color: #111;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: .6rem 1rem;
+  border-bottom: 3px solid #111;
+}
+.avviso strong { text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- Icone ---------- */
+.icona { display: inline-flex; flex: none; }
+.icona svg { width: 1.3em; height: 1.3em; }
+.icona--grande svg { width: 5rem; height: 5rem; }
+
+/* ---------- Testata ---------- */
+.testata { background: var(--grafite); color: var(--bianco); position: relative; overflow: hidden; }
+.testata__interno { padding-top: 2.5rem; padding-bottom: 2.75rem; position: relative; z-index: 1; }
+.etichetta {
+  margin: 0 0 .6rem;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accento-scuro);
+}
+.testata .etichetta { color: var(--accento); }
+.testata__nome {
+  font-size: clamp(2.3rem, 9vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  max-width: 14ch;
+}
+.testata__indirizzo { margin: 1rem 0 0; color: #d6d9dd; }
+.testata__fascia {
+  position: absolute; right: -4rem; top: 0; bottom: 0; width: 45%;
+  background: var(--grafite-2);
+  transform: skewX(-12deg);
+  border-left: 10px solid var(--accento);
+  display: none;
+}
+
+.stato {
+  display: inline-block;
+  margin: 1.1rem 0 0;
+  padding: .3rem .8rem;
+  border-radius: 999px;
+  font-size: .95rem;
+  font-weight: 700;
+}
+.stato::before { content: ""; display: inline-block; width: .6em; height: .6em; border-radius: 50%; margin-right: .5em; background: currentColor; }
+.stato--aperto { background: #d7f2df; color: #0f4d24; }
+.stato--chiuso { background: #3a3f46; color: #f0f1f3; }
+
+.azioni { display: grid; gap: .75rem; margin-top: 1.75rem; }
+.nota-segnaposto { margin: .75rem 0 0; font-size: .9rem; color: var(--accento); font-weight: 600; }
+
+/* ---------- Bottoni ---------- */
+.bottone {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.5rem;
+  padding: .8rem 1.4rem;
+  border-radius: var(--raggio);
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform .12s ease, background-color .12s ease;
+}
+.bottone:hover { transform: translateY(-1px); }
+.bottone--primario { background: var(--accento); color: #111; }
+.bottone--primario:hover { background: #ffbb1a; }
+.bottone--secondario { background: transparent; color: var(--bianco); border-color: var(--bianco); }
+.bottone--secondario:hover { background: rgba(255,255,255,.1); }
+.bottone--scuro { background: var(--grafite); color: var(--bianco); margin-top: 1.5rem; }
+.bottone--scuro:hover { background: var(--grafite-2); }
+.bottone--segnaposto { border-style: dashed; opacity: .75; cursor: not-allowed; }
+.bottone--segnaposto:hover { transform: none; background: transparent; }
+.bottone__dettaglio { font-weight: 600; }
+
+/* ---------- Menu ---------- */
+.menu { background: var(--grafite-2); }
+.menu__interno { display: flex; gap: .25rem; overflow-x: auto; scrollbar-width: none; }
+.menu a {
+  flex: none;
+  color: #e6e8eb;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: .85rem .8rem;
+  border-bottom: 3px solid transparent;
+}
+.menu a:hover { border-bottom-color: var(--accento); color: var(--bianco); }
+
+/* ---------- Sezioni ---------- */
+.sezione { padding: 3.5rem 0; scroll-margin-top: 6rem; }
+.sezione--chiara { background: var(--carta); }
+.sezione h2 { font-size: clamp(1.9rem, 6vw, 2.75rem); font-weight: 900; margin-bottom: 1.75rem; }
+
+/* Servizi */
+.servizi { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.servizio {
+  background: var(--bianco);
+  border: 2px solid var(--grafite);
+  border-radius: var(--raggio);
+  padding: 1.4rem;
+  box-shadow: 5px 5px 0 var(--grafite);
+}
+.servizio:first-child { background: var(--grafite); color: var(--bianco); }
+.servizio:first-child .servizio__icona { background: var(--accento); color: #111; }
+.servizio--segnaposto { border-style: dashed; box-shadow: none; background: #fafafa; }
+.servizio__icona {
+  display: inline-flex; padding: .7rem; border-radius: var(--raggio);
+  background: var(--grafite); color: var(--accento); margin-bottom: 1rem;
+}
+.servizio__icona svg { width: 1.8rem; height: 1.8rem; }
+.servizio h3 { font-size: 1.3rem; font-weight: 800; }
+.servizio p { margin: .5rem 0 0; color: var(--testo-tenue); font-size: 1rem; }
+.servizio--segnaposto .servizio__icona { background: #e4e6e9; color: var(--acciaio); }
+
+/* Orari */
+.orari {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bianco);
+  border: 2px solid var(--grafite);
+  font-size: 1.05rem;
+}
+.orari thead th {
+  background: var(--grafite); color: var(--bianco);
+  text-align: left; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+  padding: .8rem .75rem;
+}
+.orari th, .orari td { padding: .9rem .75rem; border-bottom: 1px solid #d5d8dc; text-align: left; vertical-align: middle; }
+.orari tbody th { font-weight: 800; white-space: nowrap; }
+.orari td { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.orari .chiuso { color: var(--rosso); font-weight: 700; }
+.orari tr.oggi { background: #fff3c4; }
+.orari tr.oggi th { box-shadow: inset 6px 0 0 var(--accento); }
+@media (max-width: 479px) {
+  .orari { font-size: .95rem; }
+  .orari th, .orari td { padding: .8rem .45rem; }
+  .orari thead th { letter-spacing: .04em; font-size: .72rem; padding: .7rem .45rem; }
+  .orari td { white-space: normal; }
+  .orari .badge-oggi { display: block; width: max-content; margin: .2rem 0 0; }
+}
+.badge-oggi {
+  display: inline-block; margin-left: .5rem; padding: .05rem .45rem;
+  background: var(--grafite); color: var(--accento);
+  border-radius: 3px; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; vertical-align: middle;
+}
+
+/* Dove siamo */
+.dove { display: grid; gap: 2rem; align-items: center; }
+.dove__indirizzo { font-style: normal; font-size: 1.3rem; font-weight: 700; }
+.dove__blocco {
+  min-height: 200px;
+  border-radius: var(--raggio);
+  background:
+    linear-gradient(90deg, transparent 47%, var(--accento) 47% 53%, transparent 53%) center / 100% 100% no-repeat,
+    linear-gradient(0deg, transparent 47%, #3a3f46 47% 53%, transparent 53%) center / 100% 100% no-repeat,
+    var(--grafite-2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--bianco);
+}
+.dove__blocco .icona { filter: drop-shadow(0 4px 0 rgba(0,0,0,.4)); color: var(--accento); }
+
+/* Contatti */
+.contatti { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.contatti li {
+  display: flex; gap: 1rem; align-items: center;
+  background: var(--bianco); border-radius: var(--raggio);
+  padding: 1.1rem 1.25rem; border-left: 6px solid var(--accento);
+}
+.contatti .icona { color: var(--grafite); }
+.contatti__tipo { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--testo-tenue); font-weight: 700; }
+.contatti a { font-weight: 800; font-size: 1.15rem; word-break: break-word; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* Footer */
+.piede { background: var(--grafite); color: #d6d9dd; padding: 2.5rem 0; font-size: 1rem; }
+.piede p { margin: .25rem 0; }
+.piede__nome { color: var(--bianco); font-weight: 900; font-size: 1.2rem; text-transform: uppercase; }
+.piede__nota { margin-top: 1rem !important; color: var(--accento); font-weight: 600; }
+.piede__copy { margin-top: 1rem !important; font-size: .9rem; color: #a9aeb5; }
+
+/* ============================================================
+   Schermi più larghi (tablet / PC)
+   ============================================================ */
+@media (min-width: 640px) {
+  .azioni { display: flex; flex-wrap: wrap; }
+  .servizi { grid-template-columns: repeat(2, 1fr); }
+  .orari th, .orari td { padding: 1rem 1.25rem; }
+}
+@media (min-width: 900px) {
+  .testata__interno { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .testata__fascia { display: block; }
+  .servizi { grid-template-columns: repeat(4, 1fr); }
+  .dove { grid-template-columns: 1fr 1fr; }
+  .dove__blocco { min-height: 280px; }
+  .contatti { grid-template-columns: repeat(3, 1fr); }
+  .sezione { padding: 5rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bottone { transition: none; }
+}
